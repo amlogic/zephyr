@@ -1,0 +1,8 @@
+# Copyright (c) 2021-2026 Amlogic, Inc. All rights reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+config SOC_FAMILY_AMLOGIC
+	bool
+
+rsource "*/Kconfig.soc"

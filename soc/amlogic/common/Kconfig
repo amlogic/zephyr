@@ -1,0 +1,20 @@
+# Copyright (c) 2021-2026 Amlogic, Inc. All rights reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+config AMLOGIC_PADCTRL_COMMON
+	bool
+	help
+	  Shared Amlogic PADCTRL register access and bank layout. The pin
+	  controller, the GPIO bank and the GPIO interrupt aggregator drivers
+	  all program different fields of the same register block, so they
+	  share one lock and one bank description. Selected by those drivers;
+	  it is not user selectable.
+
+if AMLOGIC_PADCTRL_COMMON
+
+module = AMLOGIC_PADCTRL
+module-str = amlogic_padctrl
+source "subsys/logging/Kconfig.template.log_config"
+
+endif # AMLOGIC_PADCTRL_COMMON

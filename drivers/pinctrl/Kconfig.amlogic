@@ -1,0 +1,19 @@
+# Copyright (c) 2021-2026 Amlogic, Inc. All rights reserved.
+#
+# SPDX-License-Identifier: Apache-2.0
+
+config PINCTRL_AMLOGIC
+	bool "Amlogic pin controller"
+	default y
+	depends on DT_HAS_AMLOGIC_PINCTRL_ENABLED
+	select AMLOGIC_PADCTRL_COMMON
+	help
+	  Enable the Amlogic pin controller. It decodes the pin
+	  configuration from the devicetree and programs the shared PADCTRL
+	  register block through the SoC-level aml_padctrl helper. The
+	  register description follows the fixed word layout of the Amlogic
+	  pin controller: the bank register windows come from the named
+	  "gpio" and "mux" regions, the GPIO banks carry gpio-ranges and
+	  ngpios, the mux-only groups carry amlogic,bank-id / pin-base /
+	  pin-count, and the only SoC-dependent value, the drive-strength
+	  word, comes from the "amlogic,ds-word" property.
