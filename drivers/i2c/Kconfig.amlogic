@@ -1,0 +1,35 @@
+# Copyright (c) 2026 Amlogic, Inc. All rights reserved.
+
+# SPDX-License-Identifier: Apache-2.0
+
+config I2C_AMLOGIC
+	bool "Amlogic I2C controller"
+	default y
+	depends on DT_HAS_AMLOGIC_I2C_ENABLED
+	depends on CLOCK_CONTROL
+	select PINCTRL
+	select I2C_TRANSFER_TIMEOUT_SUPPORTED
+	help
+	  Enable the Amlogic I2C controller driver.
+
+if I2C_AMLOGIC
+
+choice I2C_AMLOGIC_TRANSFER_MODE
+	prompt "Amlogic I2C transfer mode"
+	default I2C_AMLOGIC_POLLING
+
+config I2C_AMLOGIC_POLLING
+	bool "Polling"
+	help
+	  Poll the controller for completion of each token program.
+
+config I2C_AMLOGIC_INTERRUPT
+	bool "Interrupt"
+	depends on MULTITHREADING
+	help
+	  Wait for each token program to complete using an interrupt.
+	  Each enabled controller must provide a completion interrupt.
+
+endchoice
+
+endif # I2C_AMLOGIC

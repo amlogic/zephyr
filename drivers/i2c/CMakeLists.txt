@@ -36,6 +36,7 @@ zephyr_library_include_directories_ifdef(CONFIG_I2C_AMEBA ${ZEPHYR_BASE}/drivers
 zephyr_library_sources_ifdef(CONFIG_I2C_AMBIQ i2c_ambiq.c)
 zephyr_library_sources_ifdef(CONFIG_I2C_AMBIQ_IOS i2c_ambiq_ios.c)
 zephyr_library_sources_ifdef(CONFIG_I2C_AMEBA i2c_ameba.c)
+zephyr_library_sources_ifdef(CONFIG_I2C_AMLOGIC i2c_amlogic.c)
 zephyr_library_sources_ifdef(CONFIG_I2C_ANDES_ATCIIC100 i2c_andes_atciic100.c)
 zephyr_library_sources_ifdef(CONFIG_I2C_BCM2711 i2c_bcm2711.c)
 zephyr_library_sources_ifdef(CONFIG_I2C_BEE i2c_bee.c)

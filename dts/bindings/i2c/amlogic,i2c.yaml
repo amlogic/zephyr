@@ -1,0 +1,42 @@
+# Copyright (c) 2026 Amlogic, Inc. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+description: Amlogic I2C controller
+
+compatible: "amlogic,i2c"
+
+include: [i2c-controller.yaml, pinctrl-device.yaml]
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    description: Required when using interrupt-driven transfers.
+
+  pinctrl-0:
+    required: true
+
+  pinctrl-names:
+    required: true
+
+  clocks:
+    required: true
+    description: |
+      The first clock specifier must include a cell named "id" that
+      identifies the I2C controller input clock. The driver uses this ID
+      to enable the clock and query its rate to calculate the SCL divider.
+
+  clock-frequency:
+    enum: [100000, 400000]
+    required: true
+    description: |
+      SCL frequency in Hz. The controller supports standard mode (100 kHz)
+      and fast mode (400 kHz).
+
+  amlogic,delay-adjust:
+    type: int
+    required: true
+    description: |
+      Number of input clocks consumed by the controller sampling and
+      filtering latency, subtracted from the high period divider.
